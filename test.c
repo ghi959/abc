@@ -1,29 +1,29 @@
 #include <stdio.h>
-#include "complex.h"
+#include "math_complex.h"
 
 int main() {
-    Complex a, b;
+    Complex z;
+    int power;
 
-    printf("Enter first complex number (real imaginary): ");
-    scanf("%lf %lf", &a.real, &a.imag);
+    printf("Enter complex number (real imaginary): ");
+    scanf("%lf %lf", &z.real, &z.imag);
 
-    printf("Enter second complex number (real imaginary): ");
-    scanf("%lf %lf", &b.real, &b.imag);
+    printf("Enter power: ");
+    scanf("%d", &power);
 
-    Complex sum = add_complex(a, b);
-    Complex product = mul_complex(a, b);
+    double magnitude = complex_abs_value(z);
+    Complex powered = complex_power(z, power);
 
-    printf("\nAddition: %.2f + %.2fi\n", sum.real, sum.imag);
-    printf("Multiplication: %.2f + %.2fi\n", product.real, product.imag);
+    printf("\nMagnitude = %.2f\n", magnitude);
+    printf("Power result = %.2f + %.2fi\n", powered.real, powered.imag);
 
     return 0;
 }
 
 /*
 Ubuntu Run Commands:
-cd Q2_Static_Dynamic_Libraries/Set_A_Static_Complex_Library
-gcc -c complex.c -o complex.o
-ar rcs libcomplex.a complex.o
-gcc test.c -L. -lcomplex -o test
+cd Q2_Static_Dynamic_Libraries/Set_B_Dynamic_Math_Library
+gcc -fPIC -shared -o libmathcomplex.so math_complex.c -lm
+gcc test.c -L. -lmathcomplex -Wl,-rpath,. -o test -lm
 ./test
 */
